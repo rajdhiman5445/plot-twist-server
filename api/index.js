@@ -1,0 +1,21 @@
+const app = require("../src/app");
+const connectDatabase = require("../src/config/db");
+
+let isConnected = false;
+
+module.exports = async (req, res) => {
+  try {
+    if (!isConnected) {
+      await connectDatabase();
+      isConnected = true;
+    }
+
+    return app(req, res);
+  } catch (error) {
+    console.error("Vercel function error:", error.message);
+
+    return res.status(500).json({
+      message: "Server failed to initialize",
+    });
+  }
+};
